@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Snake Is the Perfect First Programming Project | Slitheroo</title>
+    <meta name="description" content="How a few dozen lines of code cover loops, data structures, input handling and collision logic.">
+    <link rel="canonical" href="https://slitheroo.online/why-snake-teaches-programming.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>Why Snake Is the Perfect First Programming Project</h1>
+            <p class="meta">By slitheroo.online &middot; 7 min read</p>
+            <p><em>How a few dozen lines of code cover loops, data structures, input handling and collision logic.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>A complete game in a tiny scope</h2>
+            <p>Snake is a favorite beginner project because it touches nearly every core concept without requiring a large codebase. You need a game loop, a grid, a data structure for the snake, input handling, collision detection and a way to spawn food. Each is small, and together they form a game people actually want to play.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>The game loop</h2>
+            <p>Every real-time game repeats the same cycle: read input, update the state, draw the result. In Snake, the update step runs on a fixed tick, so the snake moves one cell per tick. Changing that tick length is how difficulty ramps up. Slitheroo's tick starts at 100 ms and shrinks as the level rises. This also teaches the difference between timing logic and rendering.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Representing the snake</h2>
+            <p>The classic representation is a list of grid coordinates, with the head first. Each tick adds a new head in the direction of travel and removes the tail unless food was eaten. This is effectively a queue, and a beginner can see queue behavior directly on screen. Eating food simply skips the tail removal, and the snake grows by one.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Input and the no-reverse rule</h2>
+            <p>Handling direction changes introduces a subtle bug: if a player presses two keys quickly within one tick, the snake can reverse into itself. The usual fix is to compare the requested direction with the current one and to buffer inputs. Mobile adds swipe detection, where you measure the distance of a touch movement and compare it to a threshold before treating it as a direction change.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Collisions and randomness</h2>
+            <p>Collision checks compare the new head position with walls, obstacles and body segments. Food spawning must avoid occupied cells, which leads naturally to questions about random selection and what to do when the board is nearly full. Seeded randomness is another useful lesson: a daily challenge uses a fixed seed so the same sequence is produced for every player.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Where to go from here</h2>
+            <p>Once the basics work, there are plenty of extensions: power-ups with timers, a scoreboard backed by a database, local storage for preferences and offline support through a service worker. Those are the same ideas used in Slitheroo, which runs on plain JavaScript and an HTML canvas. For history and context, see <a href="history-of-snake.html">The History of Snake</a>.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="history-of-snake.html">The History of Snake: From Arcade Blockade to the Nokia Phone</a></li><li><a href="hamiltonian-cycle-snake.html">The Hamiltonian Cycle: How a Computer Can Win Snake Every Time</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>

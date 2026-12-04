@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slitheroo Guides - Snake Strategy, History and Game Mechanics</title>
+    <meta name="description" content="Original Snake articles: strategy, history, the Hamiltonian cycle, power-ups and scoring explained.">
+    <link rel="canonical" href="https://slitheroo.online/guides.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <section class="content-section">
+            <h1>Slitheroo Guides</h1>
+            <p>Original articles about Snake: its history, strategy, the math behind perfect play, and how the systems inside Slitheroo work. Everything here is written about the real game, not generic filler.</p>
+        </section>
+
+        <article class="content-section">
+            <h2><a href="history-of-snake.html">The History of Snake: From Arcade Blockade to the Nokia Phone</a></h2>
+            <p class="meta">6 min read</p>
+            <p>How a 1976 two-player arcade game became one of the most played video games ever.</p>
+            <p class="inline-link"><a href="history-of-snake.html">Read the guide &rarr;</a></p>
+        </article>
+
+        <article class="content-section">
+            <h2><a href="snake-strategy-guide.html">Snake Strategy Guide: How to Survive Longer and Score Higher</a></h2>
+            <p class="meta">8 min read</p>
+            <p>Practical, board-aware habits that separate short runs from long ones, with examples from Slitheroo's modes.</p>
+            <p class="inline-link"><a href="snake-strategy-guide.html">Read the guide &rarr;</a></p>
+        </article>
+
+        <article class="content-section">
+            <h2><a href="hamiltonian-cycle-snake.html">The Hamiltonian Cycle: How a Computer Can Win Snake Every Time</a></h2>
+            <p class="meta">7 min read</p>
+            <p>A plain-language explanation of the path that lets a snake fill the entire board without ever trapping itself.</p>
+            <p class="inline-link"><a href="hamiltonian-cycle-snake.html">Read the guide &rarr;</a></p>
+        </article>
+
+        <article class="content-section">
+            <h2><a href="slitheroo-power-ups-explained.html">Slitheroo Power-Ups Explained: When to Use Shield, X2, Slow Motion and Ghost</a></h2>
+            <p class="meta">6 min read</p>
+            <p>A detailed look at each power-up's duration, behavior and best use case.</p>
+            <p class="inline-link"><a href="slitheroo-power-ups-explained.html">Read the guide &rarr;</a></p>
+        </article>
+
+        <article class="content-section">
+            <h2><a href="slitheroo-scoring-and-leaderboards.html">How Scoring, Levels and Leaderboards Work in Slitheroo</a></h2>
+            <p class="meta">6 min read</p>
+            <p>The numbers behind a run: points, level thresholds, speed, combos and how rankings are separated by mode.</p>
+            <p class="inline-link"><a href="slitheroo-scoring-and-leaderboards.html">Read the guide &rarr;</a></p>
+        </article>
+
+        <article class="content-section">
+            <h2><a href="why-snake-teaches-programming.html">Why Snake Is the Perfect First Programming Project</a></h2>
+            <p class="meta">7 min read</p>
+            <p>How a few dozen lines of code cover loops, data structures, input handling and collision logic.</p>
+            <p class="inline-link"><a href="why-snake-teaches-programming.html">Read the guide &rarr;</a></p>
+        </article>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>

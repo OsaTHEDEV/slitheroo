@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The History of Snake: From Arcade Blockade to the Nokia Phone | Slitheroo</title>
+    <meta name="description" content="How a 1976 two-player arcade game became one of the most played video games ever.">
+    <link rel="canonical" href="https://slitheroo.online/history-of-snake.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>The History of Snake: From Arcade Blockade to the Nokia Phone</h1>
+            <p class="meta">By slitheroo.online &middot; 6 min read</p>
+            <p><em>How a 1976 two-player arcade game became one of the most played video games ever.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>Where the idea started</h2>
+            <p>Snake belongs to a family of games built on one rule: a line grows as you move, and the line is deadly. The earliest widely cited ancestor is <strong>Blockade</strong>, an arcade game released by Gremlin in 1976. Two players steered ever-lengthening trails around a screen, and the first to crash into a wall or a trail lost. There was no food and no single-player mode. The tension came entirely from trapping your opponent.</p>
+            <p>Over the next few years, clones appeared on home computers and consoles under names like Worm, Surround and Nibbles. Many of them swapped the opponent for a single growing player and added items to collect. That change, from out-maneuvering a rival to out-maneuvering your own tail, is what gave us the Snake we know.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Snake becomes a home-computer staple</h2>
+            <p>Through the 1980s, hobbyist programmers on machines like the TRS-80, Apple II and early PCs kept rewriting the same concept. It was an ideal learning project: a grid, a list of segments, a piece of food and a handful of rules. Magazines printed type-in listings, and Snake variants spread through school computer labs.</p>
+            <p>The game also ran on almost anything. Because it needs only a small grid and simple drawing, it was a natural fit for low-powered hardware long before graphics became sophisticated.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>The Nokia era</h2>
+            <p>In 1997 Nokia included a Snake game on the <strong>Nokia 6110</strong>, programmed by Taneli Armanto. Mobile phones of the time had tiny monochrome screens and a numeric keypad, and Snake fit them perfectly. Steering with the 2, 4, 6 and 8 keys became a shared experience for hundreds of millions of people, and the game shipped on many later Nokia models.</p>
+            <p>This is where Snake turned from a programmer's exercise into a mainstream pastime. It was a game you could pick up in a queue, finish in two minutes and still want to beat your own score.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Why it keeps coming back</h2>
+            <p>Snake has outlasted most of its contemporaries because its core tension scales naturally. Early on you have all the space in the world. Later, your own body is the main obstacle, so the game becomes harder because of your success. That self-created difficulty is hard to improve on.</p>
+            <p>It is also an easy canvas for new ideas. Modern versions add power-ups, shared leaderboards, daily seeded boards and mobile swipe controls while keeping the original rule intact. Slitheroo takes this approach: the movement and collision rules are classic, and the modes and scoring around them are where the design experiments happen. You can read the details in the <a href="how-to-play.html">How to Play guide</a>.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="snake-strategy-guide.html">Snake Strategy Guide: How to Survive Longer and Score Higher</a></li><li><a href="why-snake-teaches-programming.html">Why Snake Is the Perfect First Programming Project</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hamiltonian Cycle: How a Computer Can Win Snake Every Time | Slitheroo</title>
+    <meta name="description" content="A plain-language explanation of the path that lets a snake fill the entire board without ever trapping itself.">
+    <link rel="canonical" href="https://slitheroo.online/hamiltonian-cycle-snake.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>The Hamiltonian Cycle: How a Computer Can Win Snake Every Time</h1>
+            <p class="meta">By slitheroo.online &middot; 7 min read</p>
+            <p><em>A plain-language explanation of the path that lets a snake fill the entire board without ever trapping itself.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>The idea</h2>
+            <p>A <strong>Hamiltonian cycle</strong> is a closed path that visits every cell of a grid exactly once and returns to its starting point. If a snake simply follows such a cycle forever, it can never collide with itself, because it is always moving into the cell directly after its head along the loop, and its tail is always right behind it in the cycle order.</p>
+            <p>This guarantees the snake will eventually eat every piece of food and fill the board. The catch is time: following the cycle blindly means the snake may travel a long way around for a pickup that is only a few cells away.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Does the cycle always exist?</h2>
+            <p>On a rectangular grid, a Hamiltonian cycle exists when at least one side length is even. Our default 20 by 20 board qualifies. A simple construction runs along the top row, then zig-zags down through the remaining columns, and returns up along the first column. A grid with both sides odd has no such cycle, which is one reason board sizes in Snake implementations are often even.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Making it faster with shortcuts</h2>
+            <p>The best-known improvement is to let the snake <strong>skip ahead</strong> along the cycle when it is safe. If food is further along the cycle than the snake's head, the snake can take a shortcut that jumps over some cells, provided it never jumps past its own tail position in the cycle order. This preserves the key safety property while cutting travel time substantially.</p>
+            <p>Early in a run, with a short body, shortcuts are almost unlimited. As the snake grows, there is less room to skip, and the path converges toward the full cycle. That is why strong bots look reckless at first and then calm and methodical late in the run.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>What humans can learn from it</h2>
+            <p>You do not need to memorize a full cycle to benefit from the idea. The takeaways are practical:</p>
+<ul class="content-list"><li><strong>Keep a loop in mind.</strong> A snake that always has a path back to its own tail is never truly trapped.</li><li><strong>Order matters more than distance.</strong> A longer route that keeps the free space connected beats a shorter route that splits the board.</li><li><strong>Shortcut only with slack.</strong> The more free tiles you have, the more risk you can afford.</li></ul>
+        </section>
+
+        <section class="content-section">
+            <h2>Why it does not apply directly to Slitheroo</h2>
+            <p>Slitheroo adds elements that break the clean assumptions of the pure puzzle. Obstacles appear as levels rise and some can move. Power-ups spawn mid-run. The board can expand from 20 by 20 to 30 by 30 when the snake fills 80 percent of the original area, and the tick speed increases. A fixed cycle still helps as a mental model, but you have to adjust it as the board changes. That mix of structure and unpredictability is a large part of the appeal.</p>
+            <p>If you want to try the idea yourself, start in Zen mode where walls wrap and nothing punishes experimentation. See also the <a href="snake-strategy-guide.html">strategy guide</a> for habits you can use without any theory.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="snake-strategy-guide.html">Snake Strategy Guide: How to Survive Longer and Score Higher</a></li><li><a href="why-snake-teaches-programming.html">Why Snake Is the Perfect First Programming Project</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>

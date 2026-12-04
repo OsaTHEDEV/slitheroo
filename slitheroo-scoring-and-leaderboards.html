@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Scoring, Levels and Leaderboards Work in Slitheroo | Slitheroo</title>
+    <meta name="description" content="The numbers behind a run: points, level thresholds, speed, combos and how rankings are separated by mode.">
+    <link rel="canonical" href="https://slitheroo.online/slitheroo-scoring-and-leaderboards.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>How Scoring, Levels and Leaderboards Work in Slitheroo</h1>
+            <p class="meta">By slitheroo.online &middot; 6 min read</p>
+            <p><em>The numbers behind a run: points, level thresholds, speed, combos and how rankings are separated by mode.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>Points</h2>
+            <p>Food comes in three kinds. Normal food gives 10 points, bonus food 25 and mega food 50. Under the X2 power-up these are doubled. Because points drive the level, a few high-value pickups can accelerate difficulty as well as score.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Levels</h2>
+            <p>Your level is calculated from your score. On normal difficulty you advance every 50 points, and on hard difficulty every 100. Each new level reduces the game tick by 2 ms from a starting 100 ms, down to a minimum of 30 ms. In modes with obstacles, the level also controls obstacle count: roughly one obstacle for each level above the first. Visual themes rotate as you climb so you can see progress at a glance.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Combos</h2>
+            <p>If you eat again within 2.5 seconds of the previous pickup, your streak grows and a combo popup appears. Streaks do not multiply points directly, but they are tracked for achievements such as reaching a streak of 10.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Modes and where scores go</h2>
+            <p><strong>Ranked</strong> is the main competitive mode and the one feeding the global leaderboard. <strong>Daily</strong> uses a seeded board so everyone faces the same sequence that day. <strong>Zen</strong> wraps the walls and is for practice, and <strong>Timed</strong> is a 60 second sprint. Keeping modes separate matters because their scores are not directly comparable: a 60 second sprint and a long survival run test completely different skills.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Local stats versus the leaderboard</h2>
+            <p>Personal stats and achievements are stored in your browser, which keeps them fast and private. Shared rankings are stored in a remote database so everyone can see them. If you clear your browser data, your local stats go with it, but the leaderboard entries remain. The full submission rules are in <a href="leaderboard-rules.html">Leaderboard Rules</a>, and troubleshooting steps are in the <a href="faq.html">Help page</a>.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="slitheroo-power-ups-explained.html">Slitheroo Power-Ups Explained: When to Use Shield, X2, Slow Motion and Ghost</a></li><li><a href="snake-strategy-guide.html">Snake Strategy Guide: How to Survive Longer and Score Higher</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>

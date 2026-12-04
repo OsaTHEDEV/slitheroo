@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slitheroo Power-Ups Explained: When to Use Shield, X2, Slow Motion and Ghost | Slitheroo</title>
+    <meta name="description" content="A detailed look at each power-up&#x27;s duration, behavior and best use case.">
+    <link rel="canonical" href="https://slitheroo.online/slitheroo-power-ups-explained.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>Slitheroo Power-Ups Explained: When to Use Shield, X2, Slow Motion and Ghost</h1>
+            <p class="meta">By slitheroo.online &middot; 6 min read</p>
+            <p><em>A detailed look at each power-up's duration, behavior and best use case.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>How power-ups work</h2>
+            <p>Power-ups spawn randomly during a run. Driving the head over one activates its effect for a fixed time. A power-up does not grow the snake, so picking one up is purely a positional decision. Each effect is short, so the order in which you take them and the moment you choose to grab them matters.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Shield (8 seconds)</h2>
+            <p>The Shield absorbs a single wall or obstacle hit. The hit consumes it, and your run continues. It does not save you from your own body unless another effect is active, so it is best treated as insurance against late-game obstacle layouts rather than as a license to take risks. Pick it up before levels with many obstacles, and avoid wasting it in an empty early board.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>X2 Score (7 seconds)</h2>
+            <p>Food points are doubled while this is active. Normal food is worth 10, bonus food 25 and mega food 50, so a mega pickup under X2 is worth 100. The right way to use X2 is to line up pickups on a safe route first. Grabbing it and then spending the window recovering from a bad position wastes the payoff.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Slow Motion (6 seconds)</h2>
+            <p>Slow Motion lowers the pace, which gives you more thinking time. It is most valuable at higher levels where the base tick rate has dropped toward its 30 ms floor. Use it to thread a tight section, untangle a messy board or set up a clean path for the next pickups. It is a recovery tool more than a scoring tool.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Ghost (5 seconds)</h2>
+            <p>Ghost lets the snake pass through its own body, and the snake renders semi-transparent while it is active. It is the shortest effect, and it is excellent for escaping a pocket you have made. Be careful at the end: when the effect expires, you need to be on a free tile, not inside your own body. Plan your exit before the last second.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Combining effects</h2>
+            <p>Effects can overlap. A common strong line is Slow Motion into X2: reduce the pace, then take the high-value pickups under doubled scoring. Shield plus Ghost is also safe on crowded boards because one covers obstacles and the other covers your tail. The key principle in all cases is to decide what problem you are solving before you pick the power-up up.</p>
+            <p>For general habits that apply with or without power-ups, read the <a href="snake-strategy-guide.html">strategy guide</a>.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="snake-strategy-guide.html">Snake Strategy Guide: How to Survive Longer and Score Higher</a></li><li><a href="slitheroo-scoring-and-leaderboards.html">How Scoring, Levels and Leaderboards Work in Slitheroo</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>
