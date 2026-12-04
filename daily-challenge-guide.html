@@ -43,13 +43,13 @@
 
         <section class="content-section">
             <h2>What the Daily Challenge is</h2>
-            <p>Most Snake games hand every player a different sequence of luck. One person gets food next to their head on the first three pickups, another has to cross the whole board. The Daily Challenge removes that variation. Everyone who plays Daily on a given day sees the same board, the same food sequence and the same obstacle layout, so the only difference between two scores is the decisions of the player.</p>
+            <p>Most Snake games hand every player a different sequence of luck. One person gets food next to their head on the first three pickups, another has to cross the whole board. The Daily Challenge removes that variation. Everyone who plays Daily on a given day sees the same board, the same starting food sequence and the same power-up positions, so the only difference between two scores is the decisions of the player.</p>
             <p>That makes it the fairest direct comparison on the site, and it is the mode to use when you want to know whether you are actually better than another player rather than just luckier.</p>
         </section>
 
         <section class="content-section">
             <h2>How the seed works</h2>
-            <p>The board is generated from a seed derived from the current UTC date. Slitheroo turns today's date into a number such as 20261204 and uses it to start a pseudo-random number generator. A generator like this is a formula: give it the same starting number and it will always produce the same stream of values. Every food position, power-up location and obstacle placement that would normally be random is drawn from that stream, so every player on the same date sees the same game.</p>
+            <p>The board is generated from a seed derived from the current UTC date. Slitheroo turns today's date into a number such as 20261204 and uses it to start a pseudo-random number generator. A generator like this is a formula: give it the same starting number and it will always produce the same stream of values. Gameplay decisions that would normally be random, such as food and power-up positions, are drawn from that stream, so every player on the same date sees the same game.</p>
             <p>Because the seed uses the UTC date, the board changes at midnight UTC rather than midnight in your local time zone. Depending on where you live, that could be mid-afternoon or the middle of the night. If you notice the board has changed while you are playing, that is why. The technical background is covered in our article on <a href="seeded-random-daily-boards.html">seeded randomness</a>.</p>
         </section>
 
@@ -61,7 +61,7 @@
 
         <section class="content-section">
             <h2>Comparing with other players</h2>
-            <p>A Daily score is only meaningful against other Daily scores from the same date. It is not comparable with Ranked results, where each player has a different board. If you want to track your own progress, compare several days of results over time rather than judging a single run, since one day's board may happen to be a little kinder or harsher than another's.</p>
+            <p>A Daily score is most meaningful when compared with other scores from the same date, since everyone had the same starting board. A Ranked result is a different test, where each player has a different board. If you want to track your own progress, compare several days of results over time rather than judging a single run, since one day's board may happen to be a little kinder or harsher than another's.</p>
             <p>If your score fails to appear, check the <a href="leaderboard-rules.html">Leaderboard Rules</a> and the <a href="faq.html">Help page</a>.</p>
         </section>
 
