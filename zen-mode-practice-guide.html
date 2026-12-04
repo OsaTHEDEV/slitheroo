@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Mode: How to Use It for Deliberate Practice | Slitheroo</title>
+    <meta name="description" content="Why wrapping walls are a training tool, and a set of drills that improve your Ranked results.">
+    <link rel="canonical" href="https://slitheroo.online/zen-mode-practice-guide.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>Zen Mode: How to Use It for Deliberate Practice</h1>
+            <p class="meta">By slitheroo.online &middot; 6 min read</p>
+            <p><em>Why wrapping walls are a training tool, and a set of drills that improve your Ranked results.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>What Zen changes</h2>
+            <p>In Zen mode the walls wrap: leave the right edge and you reappear on the left. Obstacles are off by default, with an option to turn them on. That makes Zen the lowest-pressure mode, but it should not be treated only as the relaxing one. With the wall deaths removed, you can focus entirely on the part of Snake that matters most: managing your own body.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Drill 1: The perimeter loop</h2>
+            <p>Run the snake around the outer ring of the board and eat food while staying on the perimeter, stepping inward only to collect pickups. Then return to the ring. This builds the habit of using the edge as a safe lane rather than a trap. With wrapping walls you can also practice crossing edges deliberately.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Drill 2: The zig-zag fill</h2>
+            <p>Fill the board row by row in a serpentine pattern, like reading lines of text and turning at each edge. Seeing how a regular pattern uses the whole space without creating pockets teaches you what an efficient fill looks like. This is the practical version of the idea in the <a href="hamiltonian-cycle-snake.html">Hamiltonian cycle article</a>.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Drill 3: Long-snake recovery</h2>
+            <p>Let the snake grow past 40 segments, then deliberately steer into a tight spot and practice getting out without a collision. Recovering from bad positions is a different skill from avoiding them, and Zen lets you rehearse it safely.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Drill 4: Obstacles on</h2>
+            <p>Once you are comfortable, switch obstacles on in the Zen options. Now you practice the same shape-planning with fixed hazards, which is closer to Ranked. Scores in Zen do not go to the global leaderboard, so there is no cost to experimenting.</p>
+            <p>Pair these drills with the checklist in <a href="common-snake-mistakes.html">common Snake mistakes</a> and you will see a difference in your Ranked results within a few sessions.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>How much to practice</h2>
+            <p>Short, focused sessions beat marathon ones. Ten or fifteen minutes with one specific drill is more useful than an hour of unfocused play, because your attention drops as you tire and mistakes start repeating. End a session when you start making errors you would not normally make.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="timed-mode-strategy.html">Timed Mode Strategy: Scoring Fast in 60 Seconds</a></li><li><a href="snake-board-size-and-difficulty.html">Board Size, Fill Rate and Difficulty: The Math Behind Snake</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>

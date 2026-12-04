@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board Size, Fill Rate and Difficulty: The Math Behind Snake | Slitheroo</title>
+    <meta name="description" content="How grid dimensions, snake length and the arena expansion rule shape how hard the game gets.">
+    <link rel="canonical" href="https://slitheroo.online/snake-board-size-and-difficulty.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>Board Size, Fill Rate and Difficulty: The Math Behind Snake</h1>
+            <p class="meta">By slitheroo.online &middot; 7 min read</p>
+            <p><em>How grid dimensions, snake length and the arena expansion rule shape how hard the game gets.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>The numbers</h2>
+            <p>Slitheroo's default board is 20 by 20, which is 400 cells. When the snake grows to occupy more than 80 percent of the board, which is over 320 segments, the arena expands to 30 by 30, or 900 cells. If the snake then fills more than 95 percent of that expanded board, the run ends in victory. Those thresholds are small details in the code, but they define the whole shape of a very long run.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Why a bigger snake is harder</h2>
+            <p>Difficulty in Snake comes from the ratio between your length and the free space. With a snake of 10 segments on 400 cells, 97.5 percent of the board is open. At 200 segments, half of the board is your own body, and every move has far fewer safe options. The challenge rises smoothly with the score instead of arriving all at once, which is part of why the game feels fair.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Why expansion exists</h2>
+            <p>Without an expansion rule, a skilled player could eventually fill the board and the run would simply end as a draw-like outcome. The expansion gives high-level players more room and a new problem: a fresh, mostly empty region next to a very long snake. It rewards the player who left a path toward the edge rather than boxing themselves into a corner.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Even and odd dimensions</h2>
+            <p>A grid with an even number of rows or columns can be covered by a single closed loop, which is the basis of the perfect-play strategy explained in the <a href="hamiltonian-cycle-snake.html">Hamiltonian cycle article</a>. Both Slitheroo boards, 20 by 20 and 30 by 30, are even in both dimensions, so a complete loop is always available in principle.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Speed versus space</h2>
+            <p>Two forces rise together as you play. Your body shrinks the free space, while the level raises the tick rate: it begins at 100 ms and falls 2 ms per level to a 30 ms floor, which is reached at level 36. In practice few runs get there, because difficulty from space and obstacles tends to end a run first. Understanding that both pressures are growing at once helps you decide when to play safe and when you still have slack to take an aggressive pickup.</p>
+            <p>For the score side of this, see <a href="slitheroo-scoring-and-leaderboards.html">how scoring and levels work</a>.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="zen-mode-practice-guide.html">Zen Mode: How to Use It for Deliberate Practice</a></li><li><a href="snake-variants-and-spin-offs.html">Snake Variants and Spin-Offs: How the Idea Keeps Evolving</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>

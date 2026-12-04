@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timed Mode Strategy: Scoring Fast in 60 Seconds | Slitheroo</title>
+    <meta name="description" content="How to approach the sprint format, where routing efficiency matters more than long-term survival.">
+    <link rel="canonical" href="https://slitheroo.online/timed-mode-strategy.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>Timed Mode Strategy: Scoring Fast in 60 Seconds</h1>
+            <p class="meta">By slitheroo.online &middot; 6 min read</p>
+            <p><em>How to approach the sprint format, where routing efficiency matters more than long-term survival.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>A different game</h2>
+            <p>Timed mode gives you 60 seconds. You are not trying to survive for as long as possible; you are trying to convert those seconds into points. That shifts your priorities. In Ranked, you protect your space for the late game. In Timed, there is no late game, so you can take risks that would be foolish in a long run.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Know the food values</h2>
+            <p>Food spawns in three types with different weights. Roughly 70 percent of spawns are normal food worth 10 points, about 22 percent are bonus food worth 25, and about 8 percent are mega food worth 50. A mega pickup is worth five normal ones, so it is usually worth a short detour, while a bonus is often worth going slightly out of your way for.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Route efficiency</h2>
+            <p>Count moves, not seconds. At the base tick of 100 ms, you make about ten moves per second, so 60 seconds is roughly 600 moves at the starting speed. Every unnecessary turn is a move you cannot spend on food. Plan straight-line approaches and avoid zig-zagging.</p>
+<ul class="content-list"><li>Move in lines whenever you can; turns are not slower, but detours are.</li><li>Eat in sweeps across the board so the next target is near your head.</li><li>Keep the snake short early; a short snake means fewer self-collision risks while you move aggressively.</li></ul>
+        </section>
+
+        <section class="content-section">
+            <h2>Power-ups in a sprint</h2>
+            <p>With so little time, power-ups are only worth grabbing if they are close. X2 Score lasts 7 seconds, which is meaningful in a 60 second game: during that window every pickup is doubled, so try to start it when food is clustered. Slow Motion and Shield help survival more than scoring, so skip them unless you are already near one.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Handling pressure</h2>
+            <p>The danger in Timed mode is greed. A collision with 40 seconds left forfeits potentially half your run, so avoid moves that you cannot see a way out of. A good rule is to keep at least one escape route open at all times, even if it makes your path a little longer.</p>
+            <p>To build the skills Timed mode needs, practice efficient routing in Zen, then compare with the more defensive approach in the <a href="snake-strategy-guide.html">strategy guide</a>.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="common-snake-mistakes.html">10 Common Snake Mistakes and How to Fix Them</a></li><li><a href="zen-mode-practice-guide.html">Zen Mode: How to Use It for Deliberate Practice</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>

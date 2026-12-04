@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seeded Randomness Explained: How Every Player Gets the Same Daily Board | Slitheroo</title>
+    <meta name="description" content="How a computer can produce &#x27;random&#x27; values that repeat exactly, and why games use that for daily challenges.">
+    <link rel="canonical" href="https://slitheroo.online/seeded-random-daily-boards.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>Seeded Randomness Explained: How Every Player Gets the Same Daily Board</h1>
+            <p class="meta">By slitheroo.online &middot; 7 min read</p>
+            <p><em>How a computer can produce 'random' values that repeat exactly, and why games use that for daily challenges.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>Randomness that is not random</h2>
+            <p>Computers do not produce truly random numbers on their own. A function like <code>Math.random()</code> in JavaScript produces a sequence that looks unpredictable but comes from a formula and an internal state. Because it is a formula, it can be made repeatable: if you control the starting state, called the <strong>seed</strong>, you control the whole sequence.</p>
+            <p>This is what makes daily challenges possible. Instead of letting each player's browser pick its own random sequence, the game plugs in a shared seed and every browser follows the same sequence.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>A small generator you can read</h2>
+            <p>Slitheroo uses a linear congruential generator, one of the oldest and simplest kinds. Each step takes the current state, multiplies it by one constant, adds another and keeps only the lower 32 bits. In code it looks roughly like this:</p>
+            <p><pre><code>function seededRng(seed) {
+  let s = seed;
+  return function () {
+    s = (s * 1664525 + 1013904223) &amp; 0xffffffff;
+    return (s &gt;&gt;&gt; 0) / 0xffffffff;
+  };
+}</code></pre></p>
+            <p>Each call returns a number between 0 and 1, just like <code>Math.random()</code>, so the rest of the game can use it as a drop-in replacement. The constants 1664525 and 1013904223 are a well-known pair from the numerical-computing literature. This type of generator is fast and perfectly good for gameplay, though it is not suitable for security or cryptography.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Where the seed comes from</h2>
+            <p>For the daily board, the seed is built from the UTC date. A date like 4 December 2026 becomes 20261204. Everyone in the world computing that date at the same moment gets the same number, so they all start from the same state. At midnight UTC the date changes, the seed changes and a new board appears.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Why order matters</h2>
+            <p>Seeded boards only stay identical if every player draws numbers in the same order. If one player's game asked for a random value to place an obstacle and another's asked for a value to place food first, the sequences would drift apart immediately. Developers handle this by routing every gameplay-relevant random decision through the seeded generator in a predictable order, and by keeping cosmetic randomness such as particle effects on the ordinary <code>Math.random()</code> so that visuals cannot disturb the gameplay stream.</p>
+            <p>Even so, a seeded board is not a completely identical <em>game</em>. The board's raw ingredients are the same, but the choices you make change which numbers are drawn and when. If you take a different route, the later food positions in your run may differ from another player's run, because the generator is consumed as events happen. What stays fair is the starting situation and the rules.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Fairness and its limits</h2>
+            <p>Seeding gives everyone the same starting point, which is the most important kind of fairness in a score comparison. It does not stop a player from replaying a seed to learn it, and it does not prevent clever players from sharing tips about the day's board. Those are normal parts of competitive games with fixed seeds. Speedrunners and puzzle communities have embraced seeds for decades because they turn luck into something you can study.</p>
+            <p>To try the mode, read the <a href="daily-challenge-guide.html">Daily Challenge guide</a>, or start building your own game with the steps in <a href="build-snake-in-javascript.html">Build Snake in JavaScript</a>.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="daily-challenge-guide.html">Slitheroo Daily Challenge Guide: How to Play the Seeded Board</a></li><li><a href="build-snake-in-javascript.html">Build Snake in JavaScript: A Step-by-Step Tutorial</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>

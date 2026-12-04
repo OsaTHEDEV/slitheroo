@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Variants and Spin-Offs: How the Idea Keeps Evolving | Slitheroo</title>
+    <meta name="description" content="A tour of the major directions developers have taken the classic formula.">
+    <link rel="canonical" href="https://slitheroo.online/snake-variants-and-spin-offs.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>Snake Variants and Spin-Offs: How the Idea Keeps Evolving</h1>
+            <p class="meta">By slitheroo.online &middot; 6 min read</p>
+            <p><em>A tour of the major directions developers have taken the classic formula.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>Two-player trail games</h2>
+            <p>The ancestor of Snake, Blockade, was a two-player game, and the head-to-head format has never gone away. Trail games like Tron-style light cycles use the same idea in competition: your trail is a wall, and your goal is to leave your opponent with nowhere to go. The design lesson is that a persistent trail can be both an obstacle for you and a weapon against others.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Nibbles and the PC era</h2>
+            <p>Nibbles was a Snake-style game shipped with QBasic in MS-DOS 5, so a generation of PC users met the concept as a bundled game. It added numbered food and levels with different layouts, an early example of structured progression in a Snake game.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Phone Snake</h2>
+            <p>On early mobile phones, Snake became the pre-installed game that defined mobile gaming for many people. Later phone versions added colour, maps and different modes, but the core was unchanged. Its success showed that a simple concept with fast restarts suits short, interruptible sessions. Read more in <a href="history-of-snake.html">The History of Snake</a>.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Massively multiplayer snakes</h2>
+            <p>Browser games such as Slither.io took the concept online with large numbers of players sharing one arena. The loop is different: you grow by absorbing pellets and trap other players rather than avoiding fixed hazards. The mechanics resemble the original, but the strategy shifts from space management to reading opponents.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Competitive single-player Snake</h2>
+            <p>Another direction keeps the classic single-player rules and builds competition around them: leaderboards, shared daily boards and score comparisons. That is the direction Slitheroo takes. Instead of changing the core of the game, it adds structure around it: modes, power-ups, achievements and <a href="daily-challenge-guide.html">seeded daily boards</a>.</p>
+            <p>Whatever the variant, the appeal remains the same. A tiny rule set produces deep decisions, and each run ends because of something you did.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="snake-board-size-and-difficulty.html">Board Size, Fill Rate and Difficulty: The Math Behind Snake</a></li><li><a href="history-of-snake.html">The History of Snake: From Arcade Blockade to the Nokia Phone</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>

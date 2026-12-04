@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Collision Detection Explained: Walls, Bodies, Obstacles and Edge Cases | Slitheroo</title>
+    <meta name="description" content="How a Snake game decides when you have died, including tricky details like the moving tail and reversed input.">
+    <link rel="canonical" href="https://slitheroo.online/snake-collision-detection-explained.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>Snake Collision Detection Explained: Walls, Bodies, Obstacles and Edge Cases</h1>
+            <p class="meta">By slitheroo.online &middot; 7 min read</p>
+            <p><em>How a Snake game decides when you have died, including tricky details like the moving tail and reversed input.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>The basic checks</h2>
+            <p>On every tick the game computes the position the head is about to enter and asks a few questions. Is that cell outside the board? Is it occupied by a body segment? Is there an obstacle on it? If the answer to any is yes, the run ends, unless something like a shield or ghost effect changes the outcome.</p>
+            <p>Because Snake lives on a grid, none of this needs geometry or physics. Comparing two coordinate pairs is enough, which is why it is such a good first collision-detection exercise.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Walls: death or wrap</h2>
+            <p>There are two common wall rules. In a <strong>deadly wall</strong> mode, leaving the board ends the run. In a <strong>wrapping</strong> mode, leaving one edge brings the head back on the opposite edge, which in code is a modulo operation on the coordinates. Slitheroo uses deadly walls in Ranked, Timed and Daily, and wrapping walls in Zen. The wrap rule makes Zen forgiving, which is why it is good for learning routes.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>The moving tail problem</h2>
+            <p>There is a classic subtlety: should the head be allowed to move into the cell the tail is leaving this tick? When the snake is not eating, the tail moves away on the same tick, so that cell is free by the time the head arrives. Many implementations allow this, others forbid it for simplicity. If you check for collisions against the body array <em>before</em> removing the tail, you will wrongly kill the snake in this case. Developers need to decide which rule they want and make the order of operations match.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Reversing and input buffering</h2>
+            <p>Pressing the opposite of your current direction would send the head straight into the second segment. Games prevent this by ignoring a reverse request. A trickier case happens when a player presses two keys quickly within one tick. If you go right, then press up and left in quick succession, the direction variable might be updated twice before the snake moves, and the final left would reverse the snake. The cure is to store requested changes in a small queue and apply one per tick, validating each against the direction actually used last.</p>
+            <p>On touch devices, swipe handling adds its own rules. A gesture only counts if the finger moved farther than a minimum threshold, which prevents accidental taps from turning the snake.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Obstacles and moving hazards</h2>
+            <p>Static obstacles are just extra cells in a collision set. Moving obstacles need two extra checks: they must not move into the snake, other obstacles or off the board, and they should not spawn in a position that traps the player instantly. Good spawn logic reserves a safe zone around the head so a new hazard can never appear directly in front of you.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Power-ups that bend the rules</h2>
+            <p>Effects change which checks run. A shield consumes a wall or obstacle hit instead of ending the run. A ghost effect skips the self-collision check for its duration. Implementing these as conditions inside the collision function, rather than special cases scattered across the game, keeps the logic readable. You can see the practical side of them in the <a href="slitheroo-power-ups-explained.html">power-ups guide</a>.</p>
+            <p>If you are building your own version, the full beginner walkthrough is in <a href="build-snake-in-javascript.html">Build Snake in JavaScript</a>.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="build-snake-in-javascript.html">Build Snake in JavaScript: A Step-by-Step Tutorial</a></li><li><a href="slitheroo-power-ups-explained.html">Slitheroo Power-Ups Explained: When to Use Shield, X2, Slow Motion and Ghost</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>

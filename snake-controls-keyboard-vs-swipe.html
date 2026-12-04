@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Controls Compared: Keyboard, Swipe and D-Pad | Slitheroo</title>
+    <meta name="description" content="How input method affects accuracy, and practical tips for playing well on desktop and mobile.">
+    <link rel="canonical" href="https://slitheroo.online/snake-controls-keyboard-vs-swipe.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<div class="site-shell">
+    <nav class="site-nav" aria-label="Primary">
+        <a class="brand-link" href="index.html" aria-label="Slitheroo home">
+            <img src="assets/favicon-32.png" alt="" width="24" height="24" decoding="async" loading="eager">
+            <span>Slitheroo</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="faq.html">Help</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="stats.html">My Stats</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="content-section">
+            <p class="inline-link"><a href="guides.html">&larr; All guides</a></p>
+            <h1>Snake Controls Compared: Keyboard, Swipe and D-Pad</h1>
+            <p class="meta">By slitheroo.online &middot; 6 min read</p>
+            <p><em>How input method affects accuracy, and practical tips for playing well on desktop and mobile.</em></p>
+        </article>
+
+        <section class="content-section">
+            <h2>Why controls matter more than they look</h2>
+            <p>In Snake, you only ever do one thing: change direction. That makes the quality of your input method a large part of your skill. A missed turn by a single tick is usually fatal, so reliability and reaction time count for more than speed alone.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keyboard</h2>
+            <p>On desktop, Slitheroo accepts arrow keys and WASD. WASD keeps your left hand in a natural gaming position and leaves your right hand free for the mouse or for pausing with P or Escape. Arrow keys suit players who like to use one hand. Neither is objectively better; pick one and stay with it so the movement becomes automatic.</p>
+<ul class="content-list"><li>Press keys deliberately. Hammering them can queue unintended turns.</li><li>Keep your fingers resting on the keys so you do not have to search for them.</li><li>Press M to toggle sound if audio feedback distracts you.</li></ul>
+        </section>
+
+        <section class="content-section">
+            <h2>Swipe on mobile</h2>
+            <p>On a phone, you swipe in the direction you want to go. Slitheroo counts a swipe once your finger has moved a minimum distance of 24 pixels, which filters out accidental touches while still feeling responsive. Short, confident swipes work best. Long dragging motions across the screen are slower and can be misread.</p>
+            <p>A few habits help: hold the phone in landscape if the layout allows, keep your thumb near the middle of the screen, and avoid placing your palm over the board. If the page scrolls instead of the snake turning, check the <a href="faq.html">Help page</a> for browser-specific advice.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Latency and frame rate</h2>
+            <p>Every input waits for the next game tick to take effect. At level 1 the tick is 100 milliseconds, but by the time you reach high levels it shrinks toward 30 milliseconds, and any delay from your display, wireless keyboard or busy browser tabs becomes more noticeable. Close heavy tabs, use a wired connection for input devices where you can, and make sure the browser is not running in a power-saving mode.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Practicing input skills</h2>
+            <p>The best drill is Zen mode, where walls wrap and a mistake costs less. Practice making tight 180-degree turns in two moves rather than one: for example, up then left to reverse a rightward heading. This is the maneuver the game does not allow in a single move, and doing it cleanly under pressure is a core Snake skill.</p>
+            <p>For the strategic side, read the <a href="snake-strategy-guide.html">strategy guide</a> and the <a href="common-snake-mistakes.html">list of common mistakes</a>.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Keep Reading</h2>
+            <ul class="content-list"><li><a href="common-snake-mistakes.html">10 Common Snake Mistakes and How to Fix Them</a></li><li><a href="snake-strategy-guide.html">Snake Strategy Guide: How to Survive Longer and Score Higher</a></li><li><a href="index.html">Play Slitheroo now</a></li></ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+            <a href="how-to-play.html">How to Play</a>
+            <a href="leaderboard-rules.html">Leaderboard Rules</a>
+            <a href="guides.html">Guides</a>
+            <a href="guides.html">Guides</a>
+            <a href="blog.html">Devlog</a>
+            <a href="faq.html">Help</a>
+        </div>
+        <p class="footer-note">Published by slitheroo.online - classic games reborn.</p>
+    </footer>
+</div>
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.site-nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navLinks.classList.toggle('open');
+        });
+    }
+</script>
+</body>
+</html>
